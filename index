@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jack Mills</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Helvetica", sans-serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    color: #000;
+    background: #fff;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 25%;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    letter-spacing: -0.5px; /* Slightly tighter kerning */
+  }
+
+  h1 {
+    margin: 0 0 30px 0;
+    font-weight: 400;
+    font-size: 20px;
+  }
+
+  h2, a {
+    font-weight: 200;
+    font-size: 16px;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 15px;
+    margin: 5px 0 15px 0;
+  }
+
+  li {
+    margin-bottom: 5px;
+  }
+
+  a {
+    text-decoration: none;
+    color: #000;
+    display: block;
+    padding: 3px 0;
+  }
+
+  a:hover,
+  a.active {
+    font-weight: 700;
+  }
+
+  .sub-list, .topic-list {
+    display: none;
+  }
+
+  .bio {
+    margin-top: auto;
+  }
+
+  /* Content area */
+  .content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  iframe {
+    width: 100%;
+    max-width: 980px;
+    height: 700px;
+    border: none;
+  }
+
+  /* Fullscreen button */
+  .fullscreen-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 3;
+    background: #fff;
+    padding: 6px;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fullscreen-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: #000;
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .collapsed .sidebar {
+    transform: translateX(-100%);
+    position: absolute;
+  }
+
+  .collapsed .content {
+    width: 100%;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    body {
+      flex-direction: column;
+      height: auto;
+    }
+
+    .sidebar {
+      width: 100%;
+      border-bottom: 1px solid #fff;
+    }
+
+    .content {
+      width: 100%;
+      padding: 10px;
+    }
+
+    iframe {
+      height: 500px;
+    }
+
+    .fullscreen-btn {
+      top: 10px;
+      right: 10px;
+    }
+  }
+</style>
+<script>
+function setActiveLink(el){
+  document.querySelectorAll('.module-list a').forEach(l=>l.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggle(element){
+  const next = element.nextElementSibling;
+  if(next){
+    next.style.display = next.style.display === 'block' ? 'none' : 'block';
+  }
+}
+
+function toggleFullscreen(){
+  document.body.classList.toggle('collapsed');
+  const icon = document.getElementById('fullscreen-icon');
+
+  if(document.body.classList.contains('collapsed')){
+    icon.setAttribute("d","M6 6l12 12M18 6L6 18"); // X icon
+  } else {
+    icon.setAttribute("d","M4 14v6h6M20 10V4h-6M20 4l-6 6M4 20l6-6"); // expand icon
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="sidebar">
+  <h1>Jack Mills</h1>
+
+  <!-- Top-level Courses -->
+  <h2 onclick="toggle(this)">Courses</h2>
+  <ul class="sub-list module-list">
+
+    <!-- Economics Subject -->
+    <li>
+      <h2 onclick="toggle(this)">Economics</h2>
+      <ul class="sub-list module-list">
+        <li>
+          <a href="#" onclick="toggle(this)">AP Microeconomics</a>
+          <ul class="topic-list">
+            <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">Module 1</a></li>
+            <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">Module 2</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#" onclick="toggle(this)">AP Macroeconomics</a>
+          <ul class="topic-list">
+            <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">Scarcity</a></li>
+            <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">Introduction</a></li>
+          </ul>
+        </li>
+        <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">IGCSE</a></li>
+        <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">A Level</a></li>
+        <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">IB</a></li>
+        <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">HKDSE</a></li>
+        <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">Design Economics</a></li>
+      </ul>
+    </li>
+
+    <!-- US Government Subject -->
+    <li>
+      <h2 onclick="toggle(this)">US Government</h2>
+      <ul class="sub-list module-list">
+        <li>
+          <a href="#" onclick="toggle(this)">AP US Government and Politics</a>
+          <ul class="topic-list">
+            <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">Course Content</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <!-- AML/CTF Subject -->
+    <li>
+      <h2 onclick="toggle(this)">AML/CTF</h2>
+      <ul class="sub-list module-list">
+        <li>
+          <a href="#" onclick="toggle(this)">AML</a>
+          <ul class="topic-list">
+            <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">Course Content</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#" onclick="toggle(this)">CTF</a>
+          <ul class="topic-list">
+            <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">Course Content</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#" onclick="toggle(this)">SDD</a>
+          <ul class="topic-list">
+            <li><a href="https://pqhqvb1sr8g.typeform.com/to/I2b1avv3" target="content-frame" onclick="setActiveLink(this)">Course Content</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+  </ul>
+
+  <!-- Bio at bottom -->
+  <div class="bio">
+    <a href="https://www.hongkongecontutor.com/jackmills" target="content-frame" onclick="setActiveLink(this)">Bio</a>
+  </div>
+</div>
+
+<div class="content">
+  <button class="fullscreen-btn" onclick="toggleFullscreen()">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path id="fullscreen-icon" d="M4 14v6h6M20 10V4h-6M20 4l-6 6M4 20l6-6"/>
+    </svg>
+  </button>
+  <iframe name="content-frame"></iframe>
+</div>
+
+</body>
+</html>
